@@ -1,7 +1,7 @@
 ﻿// ==UserScript==
 // @name         GitHub Trail
 // @namespace    https://github.com/
-// @version      1.2.1
+// @version      1.2.2
 // @description  Record visited GitHub repositories and user profiles with local JSON + optional WebDAV sync.
 // @author       GitHub Trail
 // @license      AGPL-3.0-only
@@ -13,7 +13,7 @@
 // @grant        GM_addValueChangeListener
 // @grant        GM_xmlhttpRequest
 // @connect      *
-// @icon         https://pic.clami.fun/file/AgACAgUAAyEGAATfaZ8ZAAMDaazl6YjrLJDZejQQV0bUsffuyYgAAqkNaxuO4GhVK0MrNze09S0BAAMCAAN5AAM6BA.png
+// @icon         data:image/png;base64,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
 // @noframes
 // @run-at       document-end
 // ==/UserScript==
@@ -28,7 +28,7 @@
   const AI_HISTORY_MAX_SESSIONS = 20;
   const IMPORT_MAX_BYTES = 2 * 1024 * 1024;
   const FILE = "github-history.json";
-  const LOGO_DATA_URL = "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231f883d'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='160' height='160' rx='28' fill='%23ffffff'/%3E%3Ccircle cx='80' cy='80' r='58' fill='url(%23g)'/%3E%3Ctext x='80' y='95' text-anchor='middle' fill='%23ffffff' font-family='Segoe UI,Arial,sans-serif' font-size='56' font-weight='700'%3EGT%3C/text%3E%3C/svg%3E";
+  const LOGO_DATA_URL = "data:image/png;base64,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";
   const EX = ["/settings", "/features", "/marketplace", "/actions"];
   const RESERVED = new Set([
     "about", "account", "actions", "apps", "blog", "codespaces", "collections", "contact", "copilot", "customer-stories", "dashboard", "discussions", "enterprise",
@@ -113,7 +113,7 @@
   };
 
   const SVG = {
-    h: '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M1 8a7 7 0 1 1 2.05 4.95l1.06-1.06A5.5 5.5 0 1 0 2.5 8H5v1.5H1.25A.75.75 0 0 1 .5 8.75V5h1.5v3Zm7-3.25a.75.75 0 0 1 .75.75V8l1.75 1.75-1.06 1.06-2-2A.75.75 0 0 1 7.25 8V5.5A.75.75 0 0 1 8 4.75Z"/></svg>',
+    h: `<img class="gt-paw" src="${LOGO_DATA_URL}" alt="" draggable="false">`,
     x: '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3.72 3.72 8 8l-4.28 4.28 1.06 1.06L9.06 9.06l4.28 4.28 1.06-1.06L10.12 8l4.28-4.28-1.06-1.06L9.06 6.94 4.78 2.66Z"/></svg>',
     s: '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M2 4.75A.75.75 0 0 1 2.75 4h2.11a2 2 0 0 1 3.28 0h5.11a.75.75 0 0 1 0 1.5H8.14a2 2 0 0 1-3.28 0H2.75A.75.75 0 0 1 2 4.75ZM6.5 5.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM2 11.25a.75.75 0 0 1 .75-.75h5.11a2 2 0 0 1 3.28 0h2.11a.75.75 0 0 1 0 1.5h-2.11a2 2 0 0 1-3.28 0H2.75a.75.75 0 0 1-.75-.75Zm7.5.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"/></svg>',
     i: '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm0 2.1a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8ZM6.9 7a.75.75 0 0 1 .75-.75h.35a.75.75 0 0 1 .75.75v3.3h.35a.75.75 0 0 1 0 1.5H7a.75.75 0 0 1 0-1.5h.25V7Z"/></svg>',
@@ -129,7 +129,7 @@
       sb: null, bd: null, title: null, tbtn: null, abtn: null, cbtn: null, body: null,
       statusNode: null, syncBtn: null, importInput: null,
       langSel: null, wEn: null, wUrl: null, wUser: null, wPass: null,
-      aiUrl: null, aiKey: null, aiModel: null, aiTemp: null, aiTempVal: null, aiStyle: null, aiPrompt: null,
+      aiProtocol: null, aiUrl: null, aiKey: null, aiModel: null, aiTemp: null, aiTempVal: null, aiStyle: null, aiPrompt: null,
       aiLoading: false, aiResult: "", aiError: "", activeAiSessionId: "", aiFollowupInput: null, aiHistoryOpen: false,
       aiIssue: "",
       statusTimer: null
@@ -188,49 +188,62 @@
     el.textContent = `
 :host{all:initial;position:fixed;inset:0;z-index:2147483000;pointer-events:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.5;color:var(--gt-fg);--gt-bg:#ffffff;--gt-surface:#f6f8fa;--gt-hover:#eef2f6;--gt-border:#d1d9e0;--gt-fg:#1f2328;--gt-muted:#59636e;--gt-accent:#0969da;--gt-green:#1f883d;--gt-danger:#cf222e;--gt-tint:#ddf4ff;color-scheme:light}
 :host([data-theme=dark]){--gt-bg:#0d1117;--gt-surface:#161b22;--gt-hover:#212830;--gt-border:#30363d;--gt-fg:#f0f6fc;--gt-muted:#919da9;--gt-accent:#79c0ff;--gt-green:#238636;--gt-danger:#ff7b72;--gt-tint:#152a40;color-scheme:dark}
-*,*::before,*::after{box-sizing:border-box} [hidden]{display:none!important} button,input,select,textarea{font:inherit;color:inherit} button,a,input,select,textarea,summary{touch-action:manipulation} button{cursor:pointer} button:disabled{opacity:.5;cursor:not-allowed} button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--gt-accent);outline-offset:2px} a{color:var(--gt-accent);text-decoration:none} a:hover{text-decoration:underline} svg{display:block;flex-shrink:0} p{margin:0 0 12px} h3{margin:0} label{display:block} input,select,textarea{min-width:0;max-width:100%} input:not([type=checkbox]):not([type=range]),select,textarea{width:100%;border:1px solid var(--gt-border);border-radius:8px;background:var(--gt-bg);padding:9px 10px;line-height:20px} textarea{resize:vertical;min-height:80px} input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none} input[type=checkbox]{accent-color:var(--gt-green)} input[type=range]{width:100%;accent-color:var(--gt-green)} button{border:1px solid var(--gt-border);border-radius:8px;padding:7px 11px;background:var(--gt-bg);line-height:20px} button:hover:not(:disabled){background:var(--gt-hover)}
-.gt-backdrop{pointer-events:auto;position:fixed;inset:0;background:#0005;backdrop-filter:blur(2px)} .gt-sidebar{pointer-events:auto;position:fixed;inset:0 0 0 auto;width:min(480px,100vw);height:100%;height:100dvh;background:var(--gt-bg);box-shadow:-12px 0 48px #0003;border-left:1px solid var(--gt-border);display:flex;flex-direction:column} .gt-shell{display:flex;flex-direction:column;width:100%;height:100%;min-width:0} .gt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:18px 20px;border-bottom:1px solid var(--gt-border);flex-shrink:0;background:var(--gt-bg)} .gt-brand{display:flex;align-items:center;gap:10px;font-size:16px} .gt-brand>span{color:var(--gt-muted)} .gt-head-actions{display:flex;gap:4px} .gt-head-actions button{border:0;padding:8px;display:grid;place-items:center;background:transparent;width:34px;height:34px} .gt-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:20px;scrollbar-width:thin;scrollbar-color:var(--gt-border) transparent} .gt-fab-wrap{pointer-events:auto;position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom))} #gt-topbar-button{display:flex;align-items:center;gap:8px;border-radius:24px;padding:11px 16px;color:var(--gt-fg);background:var(--gt-bg);box-shadow:0 4px 18px #0003;border:1px solid var(--gt-border)} #gt-topbar-button svg{color:var(--gt-accent)}
-.gt-intro{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-bottom:18px} .gt-eyebrow{font-size:11px;letter-spacing:1.4px;color:var(--gt-muted);font-weight:600;margin-bottom:6px} .gt-intro h2{font-size:23px;line-height:1.3;margin:0 0 6px;letter-spacing:-.5px} .gt-subtitle,.gt-ai-note,.color-fg-muted,.gt-danger-note{font-size:12px;color:var(--gt-muted)} .gt-count{font-size:12px;white-space:nowrap;color:var(--gt-muted);padding-top:5px} .gt-search{position:relative;margin-bottom:10px} .gt-search input{padding-left:34px!important;padding-right:38px!important} .gt-search>span{position:absolute;left:12px;top:9px;color:var(--gt-muted);font-size:17px} .gt-search button{position:absolute;right:4px;top:4px;border:0;background:transparent;padding:4px 8px} .gt-filter-row{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;margin-bottom:12px} .gt-filter-row select{font-size:12px;padding:7px 5px} .gt-view-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 12px} .BtnGroup{display:flex;gap:3px;padding:3px;border-radius:9px;background:var(--gt-surface);border:1px solid var(--gt-border)} .BtnGroup button{border:0;font-size:12px;padding:4px 9px;background:transparent;color:var(--gt-muted)} .BtnGroup button[aria-pressed=true]{background:var(--gt-bg);color:var(--gt-fg);box-shadow:0 1px 4px #0002} .gt-star-filter{font-size:12px;padding:6px 9px;color:var(--gt-muted)} .gt-star-filter[aria-pressed=true]{color:var(--gt-accent);background:var(--gt-tint)}
-.Box{border:1px solid var(--gt-border);border-radius:12px;background:var(--gt-bg);overflow:hidden} .Box-header{padding:10px 13px;background:var(--gt-surface);border-bottom:1px solid var(--gt-border);font-size:12px;color:var(--gt-muted);display:flex;align-items:center;justify-content:space-between} .Box-body{padding:14px} .gt-list-box{margin-bottom:12px} .gt-record{position:relative;display:flex;gap:10px;align-items:center;padding:12px;border-bottom:1px solid var(--gt-border)} .gt-record:last-child{border-bottom:0} .gt-record:hover{background:var(--gt-surface)} .gt-record-link{display:flex;align-items:center;gap:10px;min-width:0;flex:1;color:var(--gt-fg)} .gt-record-link:hover{text-decoration:none} .gt-record-icon{display:grid;place-items:center;width:32px;height:32px;flex-shrink:0;border:1px solid var(--gt-border);background:var(--gt-surface);border-radius:8px;color:var(--gt-muted)} .gt-record-info{min-width:0;flex:1} .gt-record-name{display:block;font-size:13px;font-weight:600;overflow-wrap:anywhere} .gt-record-link:hover .gt-record-name{color:var(--gt-accent)} .gt-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--gt-muted);margin-top:5px} .gt-record-actions{display:flex;gap:1px} .gt-record-actions button{padding:5px;border:0;background:transparent;color:var(--gt-muted);width:26px;height:30px} .gt-record-actions button[aria-pressed=true]{color:var(--gt-accent)} .gt-record-actions button[data-delete]:hover{color:var(--gt-danger)} .Label{font-size:10px;border:1px solid var(--gt-border);padding:0 5px;border-radius:12px} .gt-list-empty{text-align:center;padding:32px 18px;color:var(--gt-muted);font-size:13px} .gt-list-empty strong{display:block;color:var(--gt-fg);font-size:15px;margin-bottom:6px} .gt-list-empty button{margin-top:12px} .gt-tool-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0} .gt-tool-btn{font-size:12px} .is-primary,.Button--primary{background:var(--gt-green);border-color:var(--gt-green);color:#fff} .is-primary:hover:not(:disabled),.Button--primary:hover:not(:disabled){background:var(--gt-green);filter:brightness(1.12)} .is-danger{color:var(--gt-danger)} .gt-history-tools{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px;border-top:1px solid var(--gt-border)} .gt-history-tools button:last-of-type{margin-left:auto} .gt-view-all-wrap{text-align:center;margin:16px 0} .gt-view-all{width:100%;color:var(--gt-accent);font-size:12px} .gt-status{font-size:12px;padding:10px 12px;background:var(--gt-tint);border-radius:8px;overflow-wrap:anywhere;margin-bottom:12px} .gt-status:empty{display:none} .gt-status.error,.gt-ai-issue{color:var(--gt-danger);background:var(--gt-surface)} .gt-undo{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;margin-bottom:12px;background:var(--gt-tint);border-radius:8px;font-size:12px}
-.gt-settings-grid{display:grid;gap:12px} .gt-settings-grid label{font-size:12px;font-weight:600} .gt-settings-grid label>input,.gt-settings-grid label>select,.gt-settings-grid label>textarea{display:block;margin-top:6px;font-weight:400} .gt-settings-grid .gt-check{display:flex;gap:8px;align-items:center;font-weight:400} .gt-settings-grid .gt-check input{margin:0} .gt-settings-section{margin-bottom:14px} details.Box>summary{list-style:none;cursor:pointer;padding:14px;font-weight:600;background:var(--gt-surface)} details.Box>summary::after{content:'+';float:right;color:var(--gt-muted)} details.Box[open]>summary::after{content:'−'} .gt-settings-actions{position:sticky;bottom:-20px;padding:12px 0 20px;background:var(--gt-bg);display:flex;gap:10px} .gt-settings-actions button{flex:1} .gt-settings-danger{margin-top:20px;border-top:1px solid var(--gt-border);padding:16px 0}.gt-danger-note{margin-bottom:10px} .gt-ai-note{line-height:1.7;margin-bottom:10px}.gt-ai-issue{padding:12px;border:1px solid var(--gt-border);border-radius:8px;margin:12px 0;font-size:12px}
-.gt-ai-box{padding:20px;border:1px solid var(--gt-border);border-radius:12px;background:var(--gt-surface)} .gt-chat-list{display:flex;flex-direction:column;gap:14px} .gt-chat-msg{padding:12px;border:1px solid var(--gt-border);border-radius:12px;min-width:0}.gt-chat-msg.is-user{background:var(--gt-tint)} .gt-chat-role{font-size:11px;color:var(--gt-muted);margin-bottom:8px}.gt-chat-content{font-size:13px;line-height:1.7;overflow-wrap:anywhere}.gt-chat-content p:last-child{margin:0}.gt-chat-content pre{overflow:auto;background:var(--gt-surface);padding:10px;border-radius:8px;white-space:pre-wrap}.gt-chat-content code{font-family:ui-monospace,Consolas,monospace;font-size:12px}.gt-chat-content ul,.gt-chat-content ol{padding-left:20px}.gt-chat-content h1,.gt-chat-content h2,.gt-chat-content h3{font-size:16px;margin:14px 0 8px}.gt-ai-thread-viewport{min-width:0}.gt-ai-followup{display:grid;gap:8px;margin-top:18px}.gt-ai-history{border:1px solid var(--gt-border);border-radius:10px;margin-bottom:14px}.gt-ai-history summary{padding:10px;font-size:12px;color:var(--gt-muted);cursor:pointer}.gt-ai-history-list{padding:10px;display:grid;gap:8px;max-height:240px;overflow:auto}.gt-ai-history-item{padding:10px;border:1px solid var(--gt-border);border-radius:8px}.gt-ai-history-item .meta{color:var(--gt-muted);font-size:11px;margin:5px 0}.gt-about-wrap{display:grid;gap:14px}.gt-about-card{padding:18px;border:1px solid var(--gt-border);border-radius:12px;background:var(--gt-surface)}.gt-about-hero{display:flex;align-items:center;gap:14px}.gt-about-logo{width:54px;height:54px;border-radius:12px}.gt-about-title{font-size:18px}.gt-about-sub,.gt-about-version{font-size:12px;color:var(--gt-muted);margin:6px 0}.gt-about-text{font-size:13px;line-height:1.8}.gt-about-list{padding-left:18px}.gt-about-list li{margin:8px 0}.mb-2{margin-bottom:8px}.mb-3{margin-bottom:14px}.text-small{font-size:12px}
-@media(max-width:380px){.gt-body{padding:14px}.gt-head{padding:14px}.gt-filter-row{gap:5px}.gt-record{padding:10px;gap:5px}.gt-record-icon{display:none}.gt-settings-actions{bottom:-14px}.gt-intro h2{font-size:21px}.gt-fab-wrap{right:12px;bottom:12px}}
+*,*::before,*::after{box-sizing:border-box} [hidden]{display:none!important} button,input,select,textarea{font:inherit;color:inherit} button,a,input,select,textarea,summary{touch-action:manipulation} button{cursor:pointer} button:disabled{opacity:.5;cursor:not-allowed} button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--gt-accent);outline-offset:2px} a{color:var(--gt-accent);text-decoration:none} a:hover{text-decoration:underline} svg{display:block;flex-shrink:0} p{margin:0 0 12px} h3{margin:0} label{display:block} input,select,textarea{min-width:0;max-width:100%} input:not([type=checkbox]):not([type=range]),select,textarea{width:100%;border:1px solid var(--gt-border);border-radius:11px;background:var(--gt-bg);padding:9px 10px;line-height:20px} textarea{resize:vertical;min-height:80px} input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none} input[type=checkbox]{accent-color:var(--gt-green)} input[type=range]{width:100%;accent-color:var(--gt-green)} button{border:1px solid var(--gt-border);border-radius:8px;padding:7px 11px;background:var(--gt-bg);line-height:20px} button:hover:not(:disabled){background:var(--gt-hover)}
+.gt-backdrop{pointer-events:auto;position:fixed;inset:0;background:#0005} .gt-sidebar{pointer-events:auto;position:fixed;inset:0 0 0 auto;width:min(480px,100vw);height:100%;height:100dvh;background:var(--gt-bg);box-shadow:-12px 0 48px #0003;border-left:1px solid var(--gt-border);display:flex;flex-direction:column} .gt-shell{display:flex;flex-direction:column;width:100%;height:100%;min-width:0} .gt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 20px;border-bottom:1px solid var(--gt-border);flex-shrink:0;background:var(--gt-bg)} .gt-brand{display:flex;align-items:center;gap:10px;font-size:18px} .gt-paw,.gt-about-logo{display:block;border-radius:50%;outline:1px solid var(--gt-border);outline-offset:-1px}
+.gt-brand .gt-paw{width:30px;height:30px}
+#gt-topbar-button .gt-paw{width:21px;height:21px} .gt-head-actions{display:flex;gap:4px} .gt-head-actions button{border:0;padding:8px;display:grid;place-items:center;background:transparent;width:34px;height:34px} .gt-body{--inset:20px;scroll-padding-bottom:86px;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:20px;scrollbar-width:thin;scrollbar-color:var(--gt-border) transparent} .gt-fab-wrap{pointer-events:auto;position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom))} #gt-topbar-button{display:flex;align-items:center;gap:8px;border-radius:24px;padding:9px 15px 9px 10px;color:var(--gt-fg);background:var(--gt-bg);box-shadow:0 4px 18px #0003;border:1px solid var(--gt-border)} #gt-topbar-button .gt-paw{color:var(--gt-accent)}
+.gt-subtitle,.gt-ai-note,.color-fg-muted,.gt-danger-note{font-size:12px;color:var(--gt-muted)}
+.gt-summary{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12px;color:var(--gt-muted)}
+.gt-summary strong{font-size:13px;color:var(--gt-fg);margin-right:auto}
+.gt-summary::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--gt-green)}
+.gt-summary.paused::after{background:var(--gt-muted)}
+.gt-search{position:relative;margin-bottom:10px} .gt-search input{padding-left:34px!important;padding-right:38px!important} .gt-search>span{position:absolute;left:12px;top:12px;color:var(--gt-muted)} .gt-search button{position:absolute;right:4px;top:4px;border:0;background:transparent;padding:4px 8px} .gt-filter-row{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;margin-bottom:12px} .gt-filter-row select{font-size:12px;padding:7px 5px} .gt-view-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 8px} .BtnGroup{display:flex;gap:3px;padding:3px;border-radius:12px;background:var(--gt-surface);border:1px solid var(--gt-border)} .BtnGroup button{border:0;font-size:12px;padding:4px 9px;background:transparent;color:var(--gt-muted)} .BtnGroup button[aria-pressed=true]{background:var(--gt-bg);color:var(--gt-fg);box-shadow:0 1px 4px #0002} .gt-star-filter{font-size:12px;padding:6px 9px;color:var(--gt-muted)} .gt-star-filter[aria-pressed=true]{color:var(--gt-accent);background:var(--gt-tint)}
+.Box{border:1px solid var(--gt-border);border-radius:12px;background:var(--gt-bg);overflow:hidden} .Box-header{padding:10px 13px;background:var(--gt-surface);border-bottom:1px solid var(--gt-border);font-size:12px;color:var(--gt-muted);display:flex;align-items:center;justify-content:space-between} .Box-body{padding:14px} .gt-list-box{border:0;border-radius:14px;margin:0 -6px 12px;padding:0 2px}
+.gt-list-box .Box-header{background:transparent;border:0;padding:6px 10px;justify-content:flex-start;gap:8px}
+.gt-list-box .Box-header span{background:var(--gt-surface);border-radius:12px;padding:1px 8px;font-variant-numeric:tabular-nums}
+.gt-record{position:relative;display:flex;gap:8px;align-items:center;padding:9px 10px;margin:2px 0;border-radius:13px}
+.gt-record-link{display:flex;align-items:center;gap:10px;min-width:0;flex:1;color:var(--gt-fg)} .gt-record-link:hover{text-decoration:none} .gt-record-icon{display:grid;place-items:center;width:32px;height:32px;flex-shrink:0;background:var(--gt-surface);border-radius:10px;color:var(--gt-muted)}
+.gt-record-icon.user{border-radius:50%}
+.gt-owner{color:var(--gt-muted);font-weight:400}
+.gt-record-info{min-width:0;flex:1} .gt-record-name{display:block;font-size:14px;font-weight:600;overflow-wrap:anywhere}  .gt-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--gt-muted);margin-top:2px} .gt-record-actions{display:flex;gap:1px} .gt-record-actions button{padding:5px;border:0;background:transparent;color:var(--gt-muted);width:30px;height:32px;font-size:17px} .gt-record-actions button[aria-pressed=true]{color:var(--gt-star)} .gt-record-actions button[data-delete]:hover{color:var(--gt-danger)} .Label{font-size:10px;border:1px solid var(--gt-border);padding:0 5px;border-radius:12px} .gt-list-empty{text-align:center;padding:32px 18px;color:var(--gt-muted);font-size:13px} .gt-list-empty strong{display:block;color:var(--gt-fg);font-size:15px;margin-bottom:6px} .gt-list-empty button{margin-top:12px} .gt-tool-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0} .gt-tool-btn{font-size:12px} .is-primary,.Button--primary{background:var(--gt-green);border-color:var(--gt-green);color:#fff} .is-primary:hover:not(:disabled),.Button--primary:hover:not(:disabled){background:var(--gt-green);filter:brightness(1.12)} .is-danger{color:var(--gt-danger)} .gt-history-tools{display:flex;flex-wrap:wrap;gap:8px;position:sticky;bottom:calc(-1 * var(--inset));background:var(--gt-bg);padding:12px var(--inset) max(12px,env(safe-area-inset-bottom));margin:0 calc(-1 * var(--inset));z-index:1;border-top:1px solid var(--gt-border)} .gt-history-tools button:last-of-type{margin-left:auto} .gt-view-all-wrap{text-align:center;margin:16px 0} .gt-view-all{width:100%;color:var(--gt-accent);font-size:12px} .gt-status{font-size:12px;padding:10px 12px;background:var(--gt-tint);border-radius:8px;overflow-wrap:anywhere;margin-bottom:12px} .gt-status:empty{display:none} .gt-status.error,.gt-ai-issue{color:var(--gt-danger);background:var(--gt-surface)} .gt-undo{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;margin-bottom:12px;background:var(--gt-tint);border-radius:8px;font-size:12px}
+.gt-settings-grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)} .gt-settings-grid label{font-size:13px;font-weight:600} .gt-settings-grid label>input,.gt-settings-grid label>select,.gt-settings-grid label>textarea{display:block;margin-top:6px;font-weight:400} .gt-settings-grid .gt-check{display:flex;gap:8px;align-items:center;font-weight:400} .gt-settings-grid .gt-check input{margin:0} .gt-settings-section{margin-bottom:14px} details.Box>summary{list-style:none;cursor:pointer;padding:14px;font-weight:600;background:var(--gt-surface)} details.Box>summary::after{content:'+';float:right;color:var(--gt-muted)} details.Box[open]>summary::after{content:'−'} .gt-settings-actions{border-top:1px solid var(--gt-border);position:sticky;bottom:-20px;padding:12px 0 20px;background:var(--gt-bg);display:flex;gap:10px} .gt-settings-actions button{flex:1} .gt-settings-danger{margin-top:20px;border-top:1px solid var(--gt-border);padding:16px 0}.gt-danger-note{margin-bottom:10px} .gt-ai-note{line-height:1.7;margin-bottom:10px}.gt-ai-issue{padding:12px;border:1px solid var(--gt-border);border-radius:8px;margin:12px 0;font-size:12px}
+.gt-ai-box{padding:20px;border:1px solid var(--gt-border);border-radius:12px;background:var(--gt-surface)} .gt-chat-list{display:flex;flex-direction:column;gap:14px} .gt-chat-msg{padding:12px;border:1px solid var(--gt-border);border-radius:12px;min-width:0}.gt-chat-msg.is-user{background:var(--gt-tint)} .gt-chat-role{font-size:11px;color:var(--gt-muted);margin-bottom:8px}.gt-chat-content{font-size:13px;line-height:1.7;overflow-wrap:anywhere}.gt-chat-content p:last-child{margin:0}.gt-chat-content pre{overflow:auto;background:var(--gt-surface);padding:10px;border-radius:8px;white-space:pre-wrap}.gt-chat-content code{font-family:ui-monospace,Consolas,monospace;font-size:12px}.gt-chat-content ul,.gt-chat-content ol{padding-left:20px}.gt-chat-content h1,.gt-chat-content h2,.gt-chat-content h3{font-size:16px;margin:14px 0 8px}.gt-ai-thread-viewport{min-width:0}.gt-ai-followup{display:grid;gap:8px;margin-top:18px}.gt-ai-history{border:1px solid var(--gt-border);border-radius:10px;margin-bottom:14px}.gt-ai-history summary{padding:10px;font-size:12px;color:var(--gt-muted);cursor:pointer}.gt-ai-history-list{padding:10px;display:grid;gap:8px;max-height:240px;overflow:auto}.gt-ai-history-item{padding:10px;border:1px solid var(--gt-border);border-radius:8px}.gt-ai-history-item .meta{color:var(--gt-muted);font-size:11px;margin:5px 0}.gt-about-wrap{display:grid;gap:14px}.gt-about-card{padding:18px;border:1px solid var(--gt-border);border-radius:12px;background:var(--gt-surface)}.gt-about-hero{display:flex;align-items:center;gap:14px}.gt-about-logo{width:54px;height:54px}.gt-about-title{font-size:18px}.gt-about-sub,.gt-about-version{font-size:12px;color:var(--gt-muted);margin:6px 0}.gt-about-text{font-size:13px;line-height:1.8}.gt-about-list{padding-left:18px}.gt-about-list li{margin:8px 0}.mb-2{margin-bottom:8px}.mb-3{margin-bottom:14px}.text-small{font-size:12px}
+@media(max-width:380px){.gt-body{--inset:14px;padding:14px}.gt-head{padding:14px}.gt-filter-row{gap:5px}.gt-record{padding:8px;gap:4px}.gt-record-icon{display:none}.gt-settings-actions{bottom:-14px}.gt-tool-btn,.BtnGroup button,.gt-star-filter{padding:6px 7px}.gt-filter-row select{padding-inline:2px}.gt-fab-wrap{right:12px;bottom:12px}}
 
 /* Motion is limited to transforms, opacity and interaction feedback. */
-:host{--gt-ease:cubic-bezier(.22,1,.36,1);--gt-danger-tint:#fff1f0;--gt-row-hover:#f0f6fc}
-:host([data-theme=dark]){--gt-danger-tint:#382022;--gt-row-hover:#172331}
-.gt-sidebar{transform:translateX(100%);transition:transform 210ms cubic-bezier(.4,0,.2,1)}
-.gt-sidebar.is-open{transform:translateX(0);transition-duration:300ms;transition-timing-function:var(--gt-ease)}
+:host{--gt-ease:cubic-bezier(.22,1,.36,1);--gt-danger-tint:#fff1f0;--gt-row-hover:#f2f4f7;--gt-star:#966400}
+:host([data-theme=dark]){--gt-danger-tint:#382022;--gt-row-hover:#1c222b;--gt-star:#e3b341}
+.gt-sidebar{transform:translateX(100%);transition:transform 180ms cubic-bezier(.4,0,.6,1)}
+.gt-sidebar.is-open{transform:translateX(0);transition-duration:245ms;transition-timing-function:var(--gt-ease)}
 .gt-sidebar.is-closing{pointer-events:none}
 .gt-backdrop{opacity:0;transition:opacity 180ms ease}
-.gt-backdrop.is-open{opacity:1;transition-duration:240ms}
+.gt-backdrop.is-open{opacity:1;transition-duration:200ms}
 button{transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease,box-shadow 150ms ease,transform 120ms ease,filter 150ms ease}
 button:active:not(:disabled){transform:scale(.96);box-shadow:none}
 .gt-head-actions button{border-radius:9px}
 .gt-record{transition:background-color 160ms ease,box-shadow 160ms ease}
 .gt-record-icon{transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease,transform 160ms var(--gt-ease)}
 .gt-record-name{transition:color 150ms ease}
-.gt-record-actions button{width:30px;height:30px;border-radius:7px}
-.gt-record:focus-within{background:var(--gt-row-hover);box-shadow:inset 3px 0 var(--gt-accent)}
-.gt-record-actions button[aria-pressed=true]{background:var(--gt-tint)}
+.gt-record-actions button{width:30px;height:30px;border-radius:10px}
+.gt-record:focus-within{background:var(--gt-row-hover);}
+.gt-record-actions button[aria-pressed=true],.gt-star-filter[aria-pressed=true]{background:color-mix(in srgb,var(--gt-star) 10%,transparent);color:var(--gt-star)}
 #gt-topbar-button{transition:transform 180ms var(--gt-ease),box-shadow 180ms ease,border-color 150ms ease,background-color 150ms ease}
-#gt-topbar-button svg{transition:transform 200ms var(--gt-ease)}
+#gt-topbar-button .gt-paw{transition:transform 200ms var(--gt-ease)}
 input:not([type=checkbox]):not([type=range]),select,textarea{transition:border-color 150ms ease,box-shadow 150ms ease}
 input:not([type=checkbox]):not([type=range]):focus,select:focus,textarea:focus{border-color:var(--gt-accent);box-shadow:0 0 0 3px var(--gt-tint)}
 summary{border-radius:8px;transition:background-color 150ms ease,color 150ms ease}
 details.Box>summary::after{transition:color 150ms ease}
 @media(hover:hover){
-  .gt-head-actions button:hover:not(:disabled){background:var(--gt-tint);color:var(--gt-accent);transform:translateY(-1px)}
+  .gt-head-actions button:hover:not(:disabled){background:var(--gt-hover);color:var(--gt-fg)}
   .gt-head-actions #gt-close:hover{background:var(--gt-danger-tint);color:var(--gt-danger)}
-  .gt-record:hover{background:var(--gt-row-hover);box-shadow:inset 3px 0 var(--gt-accent)}
-  .gt-record:hover .gt-record-icon{background:var(--gt-tint);color:var(--gt-accent);border-color:var(--gt-accent);transform:translateY(-1px)}
-  .gt-record-link:hover .gt-record-name{color:var(--gt-accent)}
-  .gt-record-actions button:hover:not(:disabled){background:var(--gt-tint);color:var(--gt-accent);transform:scale(1.08)}
+  .gt-record:hover{background:var(--gt-row-hover);}
+  .gt-record:hover .gt-record-icon{background:var(--gt-bg);color:var(--gt-fg)}
+  .gt-record-actions button:hover:not(:disabled){background:var(--gt-bg);color:var(--gt-star)}
   .gt-record-actions button[data-delete]:hover:not(:disabled){background:var(--gt-danger-tint);color:var(--gt-danger)}
-  .gt-tool-btn:hover:not(:disabled),.gt-settings-actions button:hover:not(:disabled),.gt-star-filter:hover,.gt-view-all:hover{border-color:var(--gt-accent);box-shadow:0 2px 6px #0001;transform:translateY(-1px)}
+  .gt-tool-btn:hover:not(:disabled),.gt-settings-actions button:hover:not(:disabled),.gt-star-filter:hover,.gt-view-all:hover{border-color:var(--gt-muted)}
   .BtnGroup button[aria-pressed=false]:hover{background:var(--gt-hover);color:var(--gt-fg)}
   #gt-topbar-button:hover{background:var(--gt-surface);border-color:var(--gt-accent);box-shadow:0 8px 24px #0003;transform:translateY(-2px)}
-  #gt-topbar-button:hover svg{transform:rotate(-12deg)}
+  #gt-topbar-button:hover .gt-paw{transform:rotate(-12deg)}
   details.Box>summary:hover,.gt-ai-history summary:hover{background:var(--gt-hover);color:var(--gt-accent)}
   .gt-settings-grid summary:hover{color:var(--gt-accent)}
 }
@@ -238,7 +251,7 @@ details.Box>summary::after{transition:color 150ms ease}
 .gt-head-actions button:active:not(:disabled),.gt-record-actions button:active:not(:disabled),.gt-tool-btn:active:not(:disabled),#gt-topbar-button:active{transform:scale(.95);box-shadow:none}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
-  button,.gt-record-icon,#gt-topbar-button svg{transform:none!important}
+  button,.gt-record-icon,#gt-topbar-button .gt-paw{transform:none!important}
 }
 
 `;
@@ -475,7 +488,7 @@ details.Box>summary::after{transition:color 150ms ease}
     if (animate) triggerViewAnimation(direction);
   }
 
-  function renderHistory() {
+  function renderHistory(resultsOnly=false) {
     const search=st.u.search || "", type=st.u.type || "all", period=st.u.period || "all", order=st.u.order || "recent";
     const items=[...Object.values(st.d.repo).map(x=>({...x,__t:"repo"})),...Object.values(st.d.user).map(x=>({...x,__t:"user"}))];
     const cutoff=period==="all" ? 0 : Date.now()-(period==="week" ? 7 : 30)*86400000;
@@ -485,43 +498,57 @@ details.Box>summary::after{transition:color 150ms ease}
     const limit=st.u.limit || 30, mode=st.c.ui.listMode;
     const shown=filtered.slice(0,limit);
     const group=(title,list)=>`<section class="Box gt-list-box"><div class="Box-header"><strong>${e(title)}</strong><span>${list.length}</span></div>${rows(list,mode)}</section>`;
-    const body=shown.length ? mode==="merged" ? group(tr("最近的足迹","Your trail"),shown) : ["repo","user"].map(kind=>{const list=shown.filter(x=>x.__t===kind);return list.length ? group(t(kind==="repo"?"sr":"su"),list):"";}).join("") : `<div class="Box gt-list-empty"><strong>${e(items.length ? tr("没有找到匹配记录","No matching history") : tr("从下一次探索开始","Your next discovery starts here"))}</strong>${e(items.length ? tr("试试其他关键词，或清除筛选条件。","Try another keyword or clear your filters.") : tr("浏览 GitHub 仓库和用户主页后，足迹会自动出现在这里。","Visit a repository or profile and it will appear here."))}${items.length ? `<br><button id="gt-reset">${e(tr("清除筛选","Clear filters"))}</button>`:""}</div>`;
+    const body=shown.length ? mode==="merged" ? group(tr("浏览记录","History"),shown) : ["repo","user"].map(kind=>{const list=shown.filter(x=>x.__t===kind);return list.length ? group(t(kind==="repo"?"sr":"su"),list):"";}).join("") : `<div class="Box gt-list-empty"><strong>${e(items.length ? tr("没有找到匹配记录","No matching history") : tr("从下一次探索开始","Your next discovery starts here"))}</strong>${e(items.length ? tr("试试其他关键词，或清除筛选条件。","Try another keyword or clear your filters.") : tr("浏览 GitHub 仓库和用户主页后，足迹会自动出现在这里。","Visit a repository or profile and it will appear here."))}${items.length ? `<br><button id="gt-reset">${e(tr("清除筛选","Clear filters"))}</button>`:""}</div>`;
+    const results=body+(filtered.length>shown.length ? `<div class="gt-view-all-wrap"><button id="gt-va" class="gt-view-all">${e(tr("加载更多","Load more"))} · ${shown.length} / ${filtered.length}</button></div>`:"");
+    if (resultsOnly) {
+      st.u.body.querySelector("#gt-results").innerHTML=results;
+      st.u.body.querySelector("#gt-search-clear").hidden=!search;
+      st.u.body.scrollTop=0;
+      return;
+    }
     st.u.body.innerHTML=`
-<div class="gt-intro"><div><div class="gt-eyebrow">GITHUB TRAIL</div><h2>${e(tr("找回你的探索","Pick up your trail"))}</h2><div class="gt-subtitle">${e(st.c.recordingPaused ? tr("记录已暂停 · 已有足迹仍可查看","Recording paused · Your history is still here") : tr("每次发现，都有迹可循。","Every discovery, easy to find again."))}</div></div><span class="gt-count">${items.length} ${e(tr("条足迹","saved"))}</span></div>
+<div class="gt-summary ${st.c.recordingPaused?"paused":""}"><strong>${items.length} ${e(tr("条足迹","saved"))}</strong>${e(st.c.recordingPaused ? tr("记录已暂停","Recording paused") : tr("本地记录中","Recording locally"))}</div>
 <div id="gt-status" role="status" aria-live="polite" class="gt-status ${e(st.u.statusType)}"></div>
 ${st.u.deleted ? `<div class="gt-undo"><span>${e(tr("已移除一条记录","Record removed"))}</span><button id="gt-undo" type="button" ${st.u.syncing?"disabled":""}>${e(tr("撤销","Undo"))}</button></div>`:""}
-<div class="gt-search"><span aria-hidden="true">⌕</span><input id="gt-search" type="search" autocomplete="off" aria-label="${e(tr("搜索历史记录","Search history"))}" placeholder="${e(tr("搜索仓库、作者或用户…","Search repositories, owners, or users…"))}" value="${e(search)}"><button id="gt-search-clear" type="button" aria-label="${e(tr("清空搜索","Clear search"))}" ${search?"":"hidden"}>×</button></div>
+<div class="gt-search"><span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></span><input id="gt-search" type="search" autocomplete="off" aria-label="${e(tr("搜索历史记录","Search history"))}" placeholder="${e(tr("搜索仓库、作者或用户…","Search repositories, owners, or users…"))}" value="${e(search)}"><button id="gt-search-clear" type="button" aria-label="${e(tr("清空搜索","Clear search"))}" ${search?"":"hidden"}>×</button></div>
 <div class="gt-filter-row"><select id="gt-type" aria-label="${e(tr("记录类型","Record type"))}"><option value="all">${e(tr("全部类型","All types"))}</option><option value="repo">${e(t("sr"))}</option><option value="user">${e(t("su"))}</option></select><select id="gt-period" aria-label="${e(tr("时间范围","Time range"))}"><option value="all">${e(tr("全部时间","All time"))}</option><option value="week">${e(tr("最近 7 天","Last 7 days"))}</option><option value="month">${e(tr("最近 30 天","Last 30 days"))}</option></select><select id="gt-sort" aria-label="${e(tr("排序方式","Sort by"))}"><option value="recent">${e(tr("最近访问","Recently visited"))}</option><option value="visits">${e(tr("访问次数","Most visited"))}</option><option value="name">${e(tr("名称排序","Name A–Z"))}</option></select></div>
 <div class="gt-view-row"><div class="BtnGroup"><button id="gt-mm" aria-pressed="${mode==="merged"}">${e(tr("全部足迹","Timeline"))}</button><button id="gt-ms" aria-pressed="${mode==="split"}">${e(tr("按类型","By type"))}</button></div><button id="gt-pinned" class="gt-star-filter" aria-pressed="${!!st.u.pinnedOnly}">☆ ${e(tr("收藏","Favorites"))}</button></div>
-${body}
-${filtered.length>shown.length ? `<div class="gt-view-all-wrap"><button id="gt-va" class="gt-view-all">${e(tr("加载更多","Load more"))} · ${shown.length} / ${filtered.length}</button></div>`:""}
-<div class="gt-history-tools"><button id="gt-export" class="gt-tool-btn">${e(t("ex"))}</button><button id="gt-import" class="gt-tool-btn">${e(t("im"))}</button>${st.c.webdav.enabled?`<button id="gt-sync" class="gt-tool-btn">${e(t("sn"))}</button>`:""}<button id="gt-ai" class="gt-tool-btn is-primary">${e(t("ai"))}</button><input id="gt-import-file" type="file" accept=".json,application/json" hidden></div>
-<div class="gt-ai-note" style="margin-top:12px">${e(tr("数据保存在本地 · Alt + Shift + H 打开 / 关闭","Stored locally · Alt + Shift + H to open / close"))}</div>`;
+<div id="gt-results">${results}</div>
+<div class="gt-ai-note" style="margin-top:12px">${e(tr("数据保存在本地 · Alt + Shift + H 打开 / 关闭","Stored locally · Alt + Shift + H to open / close"))}</div>
+<div class="gt-history-tools"><button id="gt-export" class="gt-tool-btn">${e(t("ex"))}</button><button id="gt-import" class="gt-tool-btn">${e(t("im"))}</button>${st.c.webdav.enabled?`<button id="gt-sync" class="gt-tool-btn">${e(t("sn"))}</button>`:""}<button id="gt-ai" class="gt-tool-btn is-primary">${e(t("ai"))}</button><input id="gt-import-file" type="file" accept=".json,application/json" hidden></div>`;
     const q=sel=>st.u.body.querySelector(sel);
     Object.assign(st.u,{statusNode:q("#gt-status"),syncBtn:q("#gt-sync"),importInput:q("#gt-import-file")});
     q("#gt-type").value=type; q("#gt-period").value=period; q("#gt-sort").value=order;
     paintStatus(); syncBtnState(st.u.syncing);
     const updateSearch=ev=>{
       if (ev.isComposing) return;
-      const value=ev.target.value, position=ev.target.selectionStart;
-      st.u.search=value; st.u.limit=30; renderHistory();
-      const input=q("#gt-search"); input.focus(); if (position!==null) input.setSelectionRange(position,position);
+      if (ev.target.value===st.u.search) return;
+      st.u.search=ev.target.value; st.u.limit=30; renderHistory(true);
     };
     q("#gt-search").addEventListener("input",updateSearch);
     q("#gt-search").addEventListener("compositionend",updateSearch);
-    q("#gt-search-clear").addEventListener("click",()=>{st.u.search="";st.u.limit=30;renderHistory();q("#gt-search").focus();});
+    q("#gt-search-clear").addEventListener("click",()=>{q("#gt-search").value="";st.u.search="";st.u.limit=30;renderHistory(true);q("#gt-search").focus();});
     for (const [id,key] of [["type","type"],["period","period"],["sort","order"]]) q(`#gt-${id}`).addEventListener("change",ev=>{st.u[key]=ev.target.value;st.u.limit=30;renderHistory();q(`#gt-${id}`).focus();});
     q("#gt-pinned").addEventListener("click",()=>{st.u.pinnedOnly=!st.u.pinnedOnly;st.u.limit=30;renderHistory();q("#gt-pinned").focus();});
-    q("#gt-reset")?.addEventListener("click",()=>{Object.assign(st.u,{search:"",type:"all",period:"all",pinnedOnly:false,limit:30});renderHistory();q("#gt-search").focus();});
+    q("#gt-results").addEventListener("click",ev=>{
+      const btn=ev.target.closest("button");
+      if (!btn || btn.disabled) return;
+      if (btn.id==="gt-reset") {
+        Object.assign(st.u,{search:"",type:"all",period:"all",pinnedOnly:false,limit:30});
+        renderHistory(); q("#gt-search").focus();
+      } else if (btn.id==="gt-va") {
+        st.u.limit=(st.u.limit || 30)+30; renderHistory();
+      } else if (btn.matches("[data-delete],[data-pin]")) {
+        void editRecord(btn.hasAttribute("data-pin")?"pin":"delete",btn.dataset.type,btn.dataset.key);
+      }
+    });
     q("#gt-ms").addEventListener("click",()=>void setMode("split")); q("#gt-mm").addEventListener("click",()=>void setMode("merged"));
-    q("#gt-va")?.addEventListener("click",()=>{st.u.limit=limit+30;renderHistory();});
     q("#gt-sync")?.addEventListener("click",()=>void syncNow());
     q("#gt-export").addEventListener("click",exportHistory);
     q("#gt-import").addEventListener("click",()=>st.u.importInput.click());
     st.u.importInput.addEventListener("change",()=>void importHistory());
     q("#gt-ai").addEventListener("click",openAnalysisView);
     q("#gt-undo")?.addEventListener("click",()=>void editRecord("undo"));
-    st.u.body.querySelectorAll("[data-delete],[data-pin]").forEach(btn=>btn.addEventListener("click",()=>void editRecord(btn.hasAttribute("data-pin")?"pin":"delete",btn.dataset.type,btn.dataset.key)));
   }
 
   async function editRecord(action, type, key) {
@@ -559,19 +586,26 @@ ${filtered.length>shown.length ? `<div class="gt-view-all-wrap"><button id="gt-v
 <label for="gt-wp">${e(t("pp"))}<input id="gt-wp" type="password" autocomplete="new-password"></label>
 </div></details>
 <details id="gt-ai-config" class="Box gt-settings-section"><summary>${e(t("ai_title"))} · ${e(tr("可选","Optional"))}</summary><div class="Box-body gt-settings-grid">
-<div class="gt-ai-note">${e(tr("支持 Chat Completions 兼容接口。只有主动分析或追问时才发送历史摘要和对话。","Supports Chat Completions compatible APIs. History summaries and conversation are sent only when you analyze or ask a follow-up."))}</div>
+<div class="gt-ai-note">${e(tr("请填写完整的 HTTPS 接口地址。只有主动分析或追问时才发送历史摘要和对话。","Enter the full HTTPS endpoint. History summaries and conversation are sent only when you analyze or ask a follow-up."))}</div>
+<label for="gt-ai-protocol">${e(tr("接口协议","API format"))}<select id="gt-ai-protocol">
+<option value="chat">OpenAI Chat Completions</option>
+<option value="responses">OpenAI Responses</option>
+<option value="anthropic">Anthropic Messages</option>
+</select></label>
 <label for="gt-ai-url">${e(t("ai_url"))}<input id="gt-ai-url" type="url" placeholder="https://api.example.com/v1/chat/completions"></label>
 <label for="gt-ai-key">${e(t("ai_key"))}<input id="gt-ai-key" type="password" autocomplete="new-password" placeholder="sk-..."></label>
 <label for="gt-ai-model">${e(t("ai_model"))}<input id="gt-ai-model" placeholder="gpt-4o-mini"></label>
-<details><summary class="text-small">${e(tr("高级选项","Advanced options"))}</summary><div class="gt-settings-grid" style="margin-top:12px"><label for="gt-ai-temp">${e(t("ai_temp"))}: <span id="gt-ai-temp-val">0.7</span><input id="gt-ai-temp" type="range" min="0" max="2" step="0.1"></label><label for="gt-ai-style">${e(t("ai_style"))}<textarea id="gt-ai-style"></textarea></label><label for="gt-ai-prompt">${e(t("ai_prompt"))}<textarea id="gt-ai-prompt"></textarea></label></div></details>
+<details><summary class="text-small">${e(tr("高级选项","Advanced options"))}</summary><div class="gt-settings-grid" style="margin-top:12px"><label class="gt-check"><input type="checkbox" id="gt-default-temp">${e(tr("使用模型默认温度","Use model default temperature"))}</label>
+<label for="gt-ai-temp">${e(t("ai_temp"))}: <span id="gt-ai-temp-val">0.7</span><input id="gt-ai-temp" type="range" min="0" max="2" step="0.1"></label><label for="gt-ai-style">${e(t("ai_style"))}<textarea id="gt-ai-style"></textarea></label><label for="gt-ai-prompt">${e(t("ai_prompt"))}<textarea id="gt-ai-prompt"></textarea></label></div></details>
 </div></details>
 <div class="gt-settings-actions"><button id="gt-save" type="submit" class="is-primary">${e(t("ss"))}</button></div>
 </form>
 <div class="gt-settings-danger"><div class="gt-danger-note">${e(t("cd"))}</div><button id="gt-clear-settings" type="button" class="gt-tool-btn is-danger" ${st.u.syncing?"disabled":""}>${e(t("ca"))}</button></div>`;
     const q=sel=>st.u.body.querySelector(sel);
-    const fields={statusNode:"status",langSel:"lang",wEn:"we",wUrl:"wu",wUser:"wn",wPass:"wp",aiUrl:"ai-url",aiKey:"ai-key",aiModel:"ai-model",aiTemp:"ai-temp",aiTempVal:"ai-temp-val",aiStyle:"ai-style",aiPrompt:"ai-prompt"};
+    const fields={statusNode:"status",langSel:"lang",wEn:"we",wUrl:"wu",wUser:"wn",wPass:"wp",aiProtocol:"ai-protocol",aiUrl:"ai-url",aiKey:"ai-key",aiModel:"ai-model",aiTemp:"ai-temp",aiTempVal:"ai-temp-val",aiStyle:"ai-style",aiPrompt:"ai-prompt"};
     for (const [key,id] of Object.entries(fields)) st.u[key]=q(`#gt-${id}`);
     st.u.syncBtn=null; fillSettings(); paintStatus();
+    q("#gt-default-temp").checked=!!st.c.ai.defaultTemp;
     q("#gt-theme").value=st.c.ui.theme || "auto"; q("#gt-paused").checked=!!st.c.recordingPaused;
     st.u.aiTemp.addEventListener("input",()=>st.u.aiTempVal.textContent=st.u.aiTemp.value);
     const form=q("#gt-settings-form");
@@ -579,7 +613,24 @@ ${filtered.length>shown.length ? `<div class="gt-view-all-wrap"><button id="gt-v
       const field=form.querySelector(`#${id}`);
       if (field) { if (field.type==="checkbox") field.checked=value; else field.value=value; }
     }
-    st.u.aiTempVal.textContent=st.u.aiTemp.value;
+    const {aiProtocol,aiUrl,aiModel,aiKey}=st.u;
+    const updateHints=()=>{
+      aiUrl.placeholder=aiEndpoint(aiProtocol.value);
+      st.u.aiTemp.max=aiProtocol.value==="anthropic" ? "1" : "2";
+      st.u.aiTemp.disabled=q("#gt-default-temp").checked;
+      st.u.aiTempVal.textContent=st.u.aiTemp.disabled ? "—" : st.u.aiTemp.value;
+      aiModel.placeholder=aiProtocol.value==="anthropic" ? "claude-…" : "gpt-4o-mini";
+    };
+    updateHints();
+    q("#gt-default-temp").addEventListener("input",updateHints);
+    aiProtocol.addEventListener("input",()=>{
+      const old=aiUrl.value.trim();
+      const next=switchEndpoint(old,aiProtocol.value);
+      if (old!==next && old && next && new URL(old).origin!==new URL(next).origin) aiKey.value="";
+      aiUrl.value=next;
+      if (aiProtocol.value==="anthropic" && aiModel.value==="gpt-4o-mini") aiModel.value="";
+      updateHints();
+    });
     form.addEventListener("input",()=>{
       st.u.settingsDraft=Object.fromEntries([...form.querySelectorAll("input,select,textarea")].map(field=>[field.id,field.type==="checkbox"?field.checked:field.value]));
     });
@@ -607,7 +658,7 @@ ${filtered.length>shown.length ? `<div class="gt-view-all-wrap"><button id="gt-v
       <li>${e(t("al"))}</li>
       <li>${e(t("an"))}</li>
     </ul>
-    <div class="gt-about-version">Version: 1.2.1</div>
+    <div class="gt-about-version">Version: 1.2.2</div>
   </div>
 </div>`;
     st.u.statusNode = null;
@@ -700,6 +751,7 @@ ${st.u.aiError ? `<div role="alert" class="gt-ai-issue">${e(st.u.aiError)}</div>
     st.u.wUrl.value = st.c.webdav.baseUrl || "";
     st.u.wUser.value = st.c.webdav.username || "";
     st.u.wPass.value = st.c.webdav.password || "";
+    st.u.aiProtocol.value = st.c.ai.protocol;
     if (st.u.aiUrl) st.u.aiUrl.value = st.c.ai.apiUrl || "";
     if (st.u.aiKey) st.u.aiKey.value = st.c.ai.apiKey || "";
     if (st.u.aiModel) st.u.aiModel.value = st.c.ai.model || "";
@@ -714,7 +766,7 @@ ${st.u.aiError ? `<div role="alert" class="gt-ai-issue">${e(st.u.aiError)}</div>
       const name=it.__t==="repo" ? `${it.owner}/${it.repo}` : it.username;
       const ago=Math.max(0,Date.now()-ts(it.lastVisitedAt)), days=Math.floor(ago/86400000);
       const relative=!ts(it.lastVisitedAt)?t("ut"):ago<60000?tr("刚刚","Just now"):ago<3600000?tr(`${Math.floor(ago/60000)} 分钟前`,`${Math.floor(ago/60000)}m ago`):ago<86400000?tr(`${Math.floor(ago/3600000)} 小时前`,`${Math.floor(ago/3600000)}h ago`):tr(`${days} 天前`,`${days}d ago`);
-      return `<article class="gt-record"><a class="gt-record-link" href="${e(it.url)}"><span class="gt-record-icon" aria-hidden="true">${it.__t==="repo"?SVG.g:SVG.i}</span><span class="gt-record-info"><span class="gt-record-name">${e(name)}</span><span class="gt-meta"><time datetime="${e(it.lastVisitedAt)}" title="${e(fmt(it.lastVisitedAt))}">${e(relative)}</time><span>· ${it.visitCount} ${e(tr("次访问","visits"))}</span>${mode==="merged"?`<span class="Label">${e(t(it.__t==="repo"?"tr":"tu"))}</span>`:""}</span></span></a><div class="gt-record-actions"><button data-pin data-type="${it.__t}" data-key="${e(it.key)}" aria-pressed="${!!it.pinned}" aria-label="${e(tr(it.pinned?"取消收藏":"收藏",it.pinned?"Unfavorite":"Favorite")+" "+name)}" title="${e(tr("收藏","Favorite"))}" ${st.u.syncing?"disabled":""}>${it.pinned?"★":"☆"}</button><button data-delete data-type="${it.__t}" data-key="${e(it.key)}" aria-label="${e(tr("删除","Delete")+" "+name)}" title="${e(tr("删除","Delete"))}" ${st.u.syncing?"disabled":""}>×</button></div></article>`;
+      return `<article class="gt-record"><a class="gt-record-link" href="${e(it.url)}"><span class="gt-record-icon ${it.__t}" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${it.__t==="repo"?'<path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0 0 4h14M9 3v8l3-2 3 2V3"/>':'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'}</svg></span><span class="gt-record-info"><span class="gt-record-name">${it.__t==="repo"?`<span class="gt-owner">${e(it.owner)}/</span>${e(it.repo)}`:e(name)}</span><span class="gt-meta"><time datetime="${e(it.lastVisitedAt)}" title="${e(fmt(it.lastVisitedAt))}">${e(relative)}</time><span>· ${it.visitCount} ${e(tr("次访问","visits"))}</span>${mode==="merged"?`<span class="Label">${e(t(it.__t==="repo"?"tr":"tu"))}</span>`:""}</span></span></a><div class="gt-record-actions"><button data-pin data-type="${it.__t}" data-key="${e(it.key)}" aria-pressed="${!!it.pinned}" aria-label="${e(tr(it.pinned?"取消收藏":"收藏",it.pinned?"Unfavorite":"Favorite")+" "+name)}" title="${e(tr("收藏","Favorite"))}" ${st.u.syncing?"disabled":""}>${it.pinned?"★":"☆"}</button><button data-delete data-type="${it.__t}" data-key="${e(it.key)}" aria-label="${e(tr("删除","Delete")+" "+name)}" title="${e(tr("删除","Delete"))}" ${st.u.syncing?"disabled":""}>×</button></div></article>`;
     }).join("");
   }
 
@@ -732,7 +784,7 @@ ${st.u.aiError ? `<div role="alert" class="gt-ai-issue">${e(st.u.aiError)}</div>
     next.ui.theme=st.u.body.querySelector("#gt-theme").value;
     next.recordingPaused=st.u.body.querySelector("#gt-paused").checked;
     next.webdav={enabled:st.u.wEn.checked,baseUrl:st.u.wUrl.value.trim(),username:st.u.wUser.value.trim(),password:st.u.wPass.value,fileName:FILE};
-    next.ai={apiUrl:st.u.aiUrl.value.trim(),apiKey:st.u.aiKey.value.trim(),model:st.u.aiModel.value.trim() || "gpt-4o-mini",temperature:clampTemp(st.u.aiTemp.value),style:st.u.aiStyle.value.trim() || defaultAiStyle(next.language),prompt:st.u.aiPrompt.value.trim() || defaultAiPrompt(next.language)};
+    next.ai={defaultTemp:st.u.body.querySelector("#gt-default-temp").checked,protocol:st.u.aiProtocol.value,apiUrl:st.u.aiUrl.value.trim(),apiKey:st.u.aiKey.value.trim(),model:st.u.aiModel.value.trim() || (st.u.aiProtocol.value==="anthropic" ? "" : "gpt-4o-mini"),temperature:clampTemp(st.u.aiTemp.value),style:st.u.aiStyle.value.trim() || defaultAiStyle(next.language),prompt:st.u.aiPrompt.value.trim() || defaultAiPrompt(next.language)};
     try {
       if (next.webdav.enabled) buildUrl(next.webdav.baseUrl,FILE);
       if (next.ai.apiUrl && !isValidAiApiUrl(next.ai.apiUrl)) throw new Error(t("ai_url_invalid"));
@@ -858,6 +910,54 @@ ${st.u.aiError ? `<div role="alert" class="gt-ai-issue">${e(st.u.aiError)}</div>
     }
   }
 
+  function aiEndpoint(protocol) {
+    if (protocol==="anthropic") return "https://api.anthropic.com/v1/messages";
+    return "https://api.openai.com/v1/" + (protocol==="responses" ? "responses" : "chat/completions");
+  }
+
+  function switchEndpoint(value, protocol) {
+    if (!value) return aiEndpoint(protocol);
+    if (!isValidAiApiUrl(value)) return value;
+    const url=new URL(value);
+    const target=new URL(aiEndpoint(protocol));
+    if (["https://api.openai.com","https://api.anthropic.com"].includes(url.origin) && url.origin!==target.origin) return target.href;
+    url.pathname=url.pathname.replace(/\/(?:chat\/completions|responses|messages)\/?$/, target.pathname.slice(3));
+    return url.href;
+  }
+
+  function aiPayload(protocol, messages, apiKey) {
+    const headers={"Content-Type":"application/json"};
+    const body={model:st.c.ai.model};
+    if (!st.c.ai.defaultTemp) body.temperature=Math.min(protocol==="anthropic" ? 1 : 2,clampTemp(st.c.ai.temperature));
+    if (protocol==="anthropic") {
+      headers["x-api-key"]=apiKey;
+      headers["anthropic-version"]="2023-06-01";
+      body.max_tokens=4096;
+      const system=messages.filter(m=>m.role==="system").map(m=>m.content).join("\n\n");
+      if (system) body.system=system;
+      body.messages=messages.filter(m=>m.role!=="system");
+    } else {
+      headers.Authorization="Bearer "+apiKey;
+      if (protocol==="responses") {
+        body.input=messages;
+        body.store=false;
+      } else body.messages=messages;
+    }
+    return {headers,body};
+  }
+
+  function aiOutput(protocol, parsed) {
+    const blocks=(parts,type)=>Array.isArray(parts) ? parts.filter(p=>p?.type===type && typeof p.text==="string").map(p=>p.text).join("\n") : "";
+    if (protocol==="anthropic") return blocks(parsed?.content,"text");
+    if (protocol==="responses") {
+      if (typeof parsed?.output_text==="string" && parsed.output_text.trim()) return parsed.output_text;
+      return Array.isArray(parsed?.output) ? parsed.output.filter(item=>item?.type==="message")
+        .map(item=>blocks(item.content,"output_text")).filter(Boolean).join("\n") : "";
+    }
+    const content=parsed?.choices?.[0]?.message?.content;
+    return typeof content==="string" ? content : blocks(content,"text");
+  }
+
   async function requestAiChat(messages) {
     const apiUrl = String(st.c.ai.apiUrl || "").trim();
     const apiKey = String(st.c.ai.apiKey || "").trim();
@@ -876,21 +976,19 @@ ${st.u.aiError ? `<div role="alert" class="gt-ai-issue">${e(st.u.aiError)}</div>
       throw new Error(t("ai_parse_fail"));
     }
 
-    const body = {
-      model: st.c.ai.model || "gpt-4o-mini",
-      temperature: clampTemp(st.c.ai.temperature),
-      messages: safeMessages,
-    };
-
+    const protocol=st.c.ai.protocol;
+    if (!st.c.ai.model?.trim()) {
+      const msg=tr("请先填写模型名称","Enter a model name first");
+      setAiIssue(msg);
+      throw new Error(msg);
+    }
+    const {headers,body}=aiPayload(protocol,safeMessages,apiKey);
     let res;
     try {
       res = await req({
         method: "POST",
         url: apiUrl,
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${apiKey}`,
-        },
+        headers,
         data: JSON.stringify(body),
         timeout: 90000,
       });
@@ -910,10 +1008,7 @@ ${st.u.aiError ? `<div role="alert" class="gt-ai-issue">${e(st.u.aiError)}</div>
 
     try {
       const parsed = JSON.parse(res.responseText || "{}");
-      const rawContent = parsed?.choices?.[0]?.message?.content;
-      const content = typeof rawContent === "string" ? rawContent : Array.isArray(rawContent)
-        ? rawContent.filter((part) => part?.type === "text" && typeof part.text === "string").map((part) => part.text).join("\n")
-        : "";
+      const content=aiOutput(protocol,parsed);
       if (!content.trim()) throw new Error(t("ai_parse_fail"));
       clearAiIssue();
       return content.trim();
@@ -1626,7 +1721,9 @@ ${st.u.aiError ? `<div role="alert" class="gt-ai-issue">${e(st.u.aiError)}</div>
       ui: { listMode: "merged", theme: "auto" },
       webdav: { enabled: false, baseUrl: "", username: "", password: "", fileName: FILE },
       ai: {
-        apiUrl: "https://api.openai.com/v1/chat/completions",
+        defaultTemp: false,
+        protocol: "chat",
+        apiUrl: aiEndpoint("chat"),
         apiKey: "",
         model: "gpt-4o-mini",
         temperature: 0.7,
@@ -1694,9 +1791,11 @@ ${st.u.aiError ? `<div role="alert" class="gt-ai-issue">${e(st.u.aiError)}</div>
     out.webdav.password = String(w.password || "");
     out.webdav.fileName = FILE;
     const a = raw.ai && typeof raw.ai === "object" ? raw.ai : {};
-    out.ai.apiUrl = String(a.apiUrl || out.ai.apiUrl || "");
+    out.ai.defaultTemp = a.defaultTemp===true;
+    out.ai.protocol = ["responses","anthropic"].includes(a.protocol) ? a.protocol : "chat";
+    out.ai.apiUrl = String(a.apiUrl || aiEndpoint(out.ai.protocol));
     out.ai.apiKey = String(a.apiKey || "");
-    out.ai.model = String(a.model || out.ai.model || "gpt-4o-mini");
+    out.ai.model = String(a.model || (out.ai.protocol==="anthropic" ? "" : out.ai.model));
     out.ai.temperature = clampTemp(a.temperature);
     const style = String(a.style || "").trim();
     const prompt = String(a.prompt || "").trim();
@@ -1773,9 +1872,9 @@ ${st.u.aiError ? `<div role="alert" class="gt-ai-issue">${e(st.u.aiError)}</div>
     if (!st.u.open || st.u.motionQuery.matches || typeof st.u.body.animate !== "function") return;
     // Only animate view navigation, never search/input-driven list updates.
     const animation = st.u.body.animate([
-      { opacity: 0, transform: `translateX(${direction * 12}px)` },
+      { opacity: .55, transform: `translateX(${direction * 8}px)` },
       { opacity: 1, transform: "translateX(0)" }
-    ], { duration: 180, easing: "cubic-bezier(.2,.8,.2,1)" });
+    ], { duration: 155, easing: "cubic-bezier(.2,.8,.2,1)" });
     st.u.viewAnimation = animation;
     animation.finished.then(() => {
       if (st.u.viewAnimation === animation) st.u.viewAnimation = null;

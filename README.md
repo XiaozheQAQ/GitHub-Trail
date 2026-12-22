@@ -1,16 +1,23 @@
-# 🐾 GitHub Trail
+<p align="center"><img src="./favicon.png" width="88" height="88" alt="GitHub Trail 猫爪标志"></p>
+<h1 align="center">GitHub Trail</h1>
 
 一个轻量的 GitHub 浏览足迹工具。安装油猴脚本后，自动记住看过的仓库与用户主页，方便搜索、收藏和再次访问。
 
-版本：**1.2.1** · 协议：[AGPL-3.0](LICENSE)
+版本：**1.2.2** · 协议：[AGPL-3.0](LICENSE)
 
 ## 安装与升级
 
 1. 安装 [Tampermonkey](https://www.tampermonkey.net/)。
 2. 打开 `github-trail.user.js`，将完整代码粘贴到油猴脚本编辑器并保存。升级时替换原脚本内容，不要同时启用两个副本。
-3. 刷新 GitHub，点击右下角 **Trail**，或按 **Alt + Shift + H** 打开面板。
+3. 刷新 GitHub，点击右下角带猫爪图标的 **Trail** 按钮，或按 **Alt + Shift + H** 打开面板。
 
 已有的 1.1.0 历史、配置和 AI 会话会继续使用原存储键。升级前可以先导出一份历史备份。安装后的常规使用无需 Node.js，也无需构建。
+
+## 1.2.2 界面更新
+
+- 猫爪图标内嵌在脚本中，悬浮入口、侧栏和关于页无需联网加载图标。
+- 列表缩小了上下间距，仓库名加粗，作者名用次要颜色显示。悬停时整行显示柔和的圆角底色，键盘操作保留焦点轮廓。
+- 顶部显示足迹总数与记录状态。滚动长列表时，底部仍可使用导入、导出和 AI 分析，启用 WebDAV 后还可手动同步。
 
 ## 查找和整理足迹
 
@@ -41,7 +48,15 @@ WebDAV 是可选的**手动合并同步**：
 
 ## AI 分析（可选）
 
-填写支持 **Chat Completions** 的 HTTPS API 地址、API Key 和模型名称。高级选项可调整温度、输出风格和提示词。
+在「设置 → AI 分析设置」中选择协议，填写完整的 HTTPS 地址、对应的 API Key 和模型名称。已有配置默认沿用 Chat Completions。
+
+| 接口协议 | 官方地址 | 说明 |
+| --- | --- | --- |
+| OpenAI Chat Completions | `https://api.openai.com/v1/chat/completions` | 兼容原有配置 |
+| OpenAI Responses | `https://api.openai.com/v1/responses` | 发送 `store: false`，追问时附上本地对话 |
+| Anthropic Messages | `https://api.anthropic.com/v1/messages` | 使用 `x-api-key`，请填写可用的 Claude 模型名 |
+
+切换协议时，脚本会替换常见的接口路径，保留自定义网关域名。切换到另一家官方服务时，需重新填写密钥。保存前请核对地址和模型。若模型不接受温度参数，在高级选项中勾选「使用模型默认温度」。
 
 点击「开始分析」时，会将最近最多 80 个仓库和 80 位用户的名称、访问时间及次数发送给你配置的服务。追问会附带会话上下文；不会读取仓库源代码。没有历史或缺少配置时不会发请求。
 

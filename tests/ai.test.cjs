@@ -8,7 +8,7 @@ function harness() {
   let source = fs.readFileSync(path.join(__dirname, '..', 'github-trail.user.js'), 'utf8');
   source = source.replace(/  void init\(\)[\s\S]*?(?=  async function init\()/, '');
   source = source.replace(/\}\)\(\);\s*$/, `globalThis.api = {
-    st, requestAiChat, limitAiMessages, normalizeAiSession, normalizeAiHistory,
+    st, switchEndpoint, normCfg, requestAiChat, limitAiMessages, normalizeAiSession, normalizeAiHistory,
     runAiAnalysisInitial, runAiFollowup, saveAiHistory, loadAiSession,
     renderAiConversation, normalizeSafeHref, renderInlineMarkdown
   };})();`);
@@ -147,4 +147,59 @@ test('Markdown formatting does not rewrite link URLs or consume literal placehol
   assert.match(html, /<strong>Result<\/strong>/);
   assert.match(html, /<code>code<\/code>/);
   assert.match(html, /@@GT_INLINE_0@@/);
+});
+
+test('Responses retains multi-turn input and extracts only output text', async () => {
+  const h = harness();
+  Object.assign(h.st.c.ai, {protocol:'responses', apiUrl:'https://api.openai.com/v1/responses', defaultTemp:true});
+  h.context.GM_xmlhttpRequest = options => {
+    const body = JSON.parse(options.data);
+    assert.equal(options.headers.Authorization, 'Bearer test-key');
+    assert.deepEqual(body.input, conversation(2));
+    assert.equal(body.store, false);
+    assert.equal('temperature' in body, false);
+    assert.equal('messages' in body, false);
+    options.onload({status:200, responseText:JSON.stringify({output:[
+      {type:'reasoning'}, {type:'message', content:[{type:'output_text', text:'Answer'}]}
+    ]})});
+  };
+  assert.equal(await h.requestAiChat(conversation(2)), 'Answer');
+});
+
+test('Anthropic uses native headers and separates system text from turns', async () => {
+  const h = harness();
+  Object.assign(h.st.c.ai, {protocol:'anthropic',apiUrl:'https://api.anthropic.com/v1/messages',model:'claude-test',temperature:2});
+  h.context.GM_xmlhttpRequest = options => {
+    const body = JSON.parse(options.data);
+    assert.equal(options.headers['x-api-key'], 'test-key');
+    assert.equal(options.headers['anthropic-version'], '2023-06-01');
+    assert.equal(options.headers.Authorization, undefined);
+    assert.equal(body.system, conversation(2)[0].content);
+    assert.deepEqual(body.messages, conversation(2).slice(1));
+    assert.equal(body.temperature, 1);
+    assert.equal(body.max_tokens, 4096);
+    options.onload({status:200,responseText:JSON.stringify({content:[
+      {type:'thinking',text:'ignore'}, {type:'text',text:'A'}, {type:'text',text:'B'}
+    ]})});
+  };
+  assert.equal(await h.requestAiChat(conversation(2)), 'A\nB');
+});
+
+test('protocol switching preserves proxy paths and legacy settings', () => {
+  const h = harness();
+  assert.equal(h.normCfg({ai:{apiKey:'legacy'}}).ai.protocol,'chat');
+  assert.equal(h.switchEndpoint('https://example.org/proxy/v1/chat/completions?x=2','responses'),'https://example.org/proxy/v1/responses?x=2');
+  assert.equal(h.switchEndpoint('https://api.openai.com/v1/responses','anthropic'),'https://api.anthropic.com/v1/messages');
+  assert.equal(h.switchEndpoint('https://example.org/custom','chat'),'https://example.org/custom');
+});
+
+test('new protocols reject unrelated payloads and missing models', async () => {
+  const h = harness();
+  for (const protocol of ['anthropic','responses']) {
+    h.st.c.ai.protocol = protocol;
+    await assert.rejects(h.requestAiChat(conversation(0)), /解析失败/);
+  }
+  h.st.c.ai.model = '';
+  await assert.rejects(h.requestAiChat(conversation(0)), /模型/);
+  assert.equal(h.requests.length, 2);
 });
